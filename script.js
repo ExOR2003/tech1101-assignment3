@@ -69,3 +69,30 @@ document.getElementById("newTransactionBtn").addEventListener("click", () => {
   unitsInput.value = "";
   receiptContent.innerHTML = "";
 });
+document.getElementById("payBtn").addEventListener("click", () => {
+  if (cart.length === 0) return alert("The cart is empty.");
+
+  let subtotal = 0;
+  let rows = "";
+  cart.forEach(item => {
+    const lineTotal = item.price * item.units;
+    subtotal += lineTotal;
+    rows += `<tr><td>${item.name}</td><td>${item.price.toFixed(2)}</td><td>${item.units}</td><td>${lineTotal.toFixed(2)}</td></tr>`;
+  });
+
+  const tax = subtotal * 0.05;
+  const total = subtotal + tax;
+  const now = new Date();
+
+  receiptContent.innerHTML = `
+    <p><strong>Date:</strong> ${now.toLocaleDateString()}<br>
+    <strong>Time:</strong> ${now.toLocaleTimeString()}</p>
+    <table>
+      <tr><th>Product</th><th>$/unit</th><th>Unit(s)</th><th>Price</th></tr>
+      ${rows}
+    </table>
+    <p>Total Price: ${subtotal.toFixed(2)}<br>
+    Taxes (5%): ${tax.toFixed(2)}<br>
+    <strong>Amount Due: ${total.toFixed(2)}</strong></p>`;
+  cart = [];
+});
