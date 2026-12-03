@@ -38,3 +38,34 @@ document.getElementById("setPriceBtn").addEventListener("click", () => {
   refreshDropdowns();
   priceSelect.value = keep;
 });
+const unitsInput = document.getElementById("units");
+const receiptContent = document.getElementById("receiptContent");
+
+document.querySelectorAll(".numBtn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    selectedUnits = parseInt(btn.textContent);
+    unitsInput.value = selectedUnits;
+  });
+});
+
+document.getElementById("addToCartBtn").addEventListener("click", () => {
+  if (products.length === 0) return alert("No products available.");
+  const p = products[checkoutSelect.value];
+  if (p.price === null) return alert("Set a price for this product first.");
+  if (unitsInput.value === "") return alert("Click a number from 1 to 9 first.");
+  const existing = cart.find(item => item.name === p.name);
+  if (existing) {
+    existing.units = Math.min(9, existing.units + selectedUnits);
+  } else {
+    cart.push({ name: p.name, price: p.price, units: selectedUnits });
+  }
+  unitsInput.value = "";
+  selectedUnits = 1;
+});
+
+document.getElementById("newTransactionBtn").addEventListener("click", () => {
+  cart = [];
+  selectedUnits = 1;
+  unitsInput.value = "";
+  receiptContent.innerHTML = "";
+});
